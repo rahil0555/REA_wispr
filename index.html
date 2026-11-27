@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A small voice-to-text prototype with a replaceable transcription service."
+    />
+    <title>MyVoiceApp — Voice to text</title>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="MyVoiceApp home">
+          <span class="brand-mark" aria-hidden="true">V</span>
+          <span>MYVOICE<span class="brand-light">APP</span></span>
+        </a>
+        <span class="prototype-tag">PROTOTYPE</span>
+      </header>
+
+      <main>
+        <section class="intro">
+          <p class="eyebrow">VOICE WORKSPACE</p>
+          <h1>Speak. Review. <span>Insert.</span></h1>
+          <p class="intro-copy">
+            Record a short thought, review the result, then copy it or insert it
+            at the cursor in the sample input.
+          </p>
+        </section>
+
+        <section class="recorder-card" aria-labelledby="recorder-title">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">STEP 01</p>
+              <h2 id="recorder-title">Record your voice</h2>
+            </div>
+            <span id="state-badge" class="state-badge" data-state="idle">Idle</span>
+          </div>
+
+          <div class="record-controls">
+            <button id="record-button" class="record-button" type="button">
+              <span class="record-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="9" y="3" width="6" height="12" rx="3"></rect>
+                  <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"></path>
+                </svg>
+              </span>
+              <span id="record-button-label">Start recording</span>
+            </button>
+            <div class="timer-block">
+              <span class="timer-label">RECORDING TIME</span>
+              <output id="elapsed-time" class="timer">00:00</output>
+            </div>
+          </div>
+
+          <p id="state-detail" class="state-detail" aria-live="polite">
+            Ready when you are. Your browser will ask for microphone access.
+          </p>
+
+          <div class="service-note">
+            <span class="note-dot" aria-hidden="true"></span>
+            <p id="service-note-text"></p>
+          </div>
+        </section>
+
+        <section class="workspace-grid" aria-label="Transcript and insertion">
+          <article class="panel" aria-labelledby="transcript-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">STEP 02</p>
+                <h2 id="transcript-title">Transcript</h2>
+              </div>
+              <span class="panel-index">A</span>
+            </div>
+            <label class="sr-only" for="transcript">Transcript text</label>
+            <textarea
+              id="transcript"
+              rows="6"
+              placeholder="Your transcript will appear here. You can edit it before copying or inserting."
+              spellcheck="true"
+            ></textarea>
+            <div class="panel-actions">
+              <button id="copy-button" class="button button-secondary" type="button" disabled>
+                Copy transcript
+              </button>
+              <button id="clear-button" class="button button-quiet" type="button">
+                Clear
+              </button>
+            </div>
+          </article>
+
+          <article class="panel" aria-labelledby="target-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">STEP 03</p>
+                <h2 id="target-title">Sample input</h2>
+              </div>
+              <span class="panel-index">B</span>
+            </div>
+            <label class="sr-only" for="target-input">Text insertion target</label>
+            <textarea
+              id="target-input"
+              rows="6"
+              placeholder="Click here to choose an insertion point, then use Insert text."
+            ></textarea>
+            <div class="panel-actions">
+              <span class="action-hint">Text is inserted at the cursor.</span>
+              <div class="target-actions">
+                <button id="paste-button" class="button button-secondary" type="button">
+                  Paste clipboard
+                </button>
+                <button id="insert-button" class="button button-primary" type="button" disabled>
+                  Insert transcript
+                </button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <p id="action-message" class="action-message" role="status" aria-live="polite"></p>
+      </main>
+
+      <footer class="footer">
+        <span>MYVOICEAPP · STARTER</span>
+        <span>Microphone recording · Local demo flow</span>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
