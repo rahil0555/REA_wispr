@@ -42,3 +42,6 @@ into other desktop applications.
 
 The sample input also has a Paste clipboard button. Browser clipboard access
 requires localhost or HTTPS and may prompt for permission.
+
+
+not the exact clone but yeah trying to build smhting
