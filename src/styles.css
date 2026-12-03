@@ -358,7 +358,99 @@ textarea:focus {
   box-shadow: 0 0 0 3px rgb(114 169 137 / 12%);
 }
 
+.cleanup-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 11px;
+  color: #a0adb1;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.cleanup-toggle input {
+  accent-color: #b6f5d4;
+}
+
+.clipboard-status-row {
+  display: flex;
+  min-height: 22px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 5px 0 0 25px;
+}
+
+.auto-copy-badge {
+  padding: 3px 7px;
+  border: 1px solid #435048;
+  border-radius: 999px;
+  color: #a0adb1;
+  font-size: 9px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.auto-copy-badge[data-active="true"] {
+  border-color: #3c674f;
+  background: #1e3328;
+  color: var(--mint);
+}
+
+.auto-copy-status {
+  min-height: 14px;
+  margin: 0;
+  color: #80928a;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.auto-copy-status[data-status="pending"] {
+  color: #a0adb1;
+}
+
+.auto-copy-status[data-status="success"] {
+  color: #91c9a7;
+}
+
+.auto-copy-status[data-status="error"] {
+  color: #d98d86;
+}
+
+.chat-history {
+  display: flex;
+  min-height: 54px;
+  max-height: 180px;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  margin-top: 14px;
+  padding: 10px;
+  border: 1px solid #2c383e;
+  border-radius: 9px;
+  background: #141b1f;
+}
+
+.chat-message,
+.chat-empty {
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: #213128;
+  color: #d9e8df;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.chat-empty {
+  align-self: flex-start;
+  background: transparent;
+  color: #718087;
+}
+
 .panel-actions {
+  flex-wrap: wrap;
   min-height: 42px;
   gap: 10px;
   margin-top: 12px;

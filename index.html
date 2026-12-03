@@ -24,8 +24,8 @@
           <p class="eyebrow">VOICE WORKSPACE</p>
           <h1>Speak. Review. <span>Insert.</span></h1>
           <p class="intro-copy">
-            Record a short thought, review the result, then copy it or insert it
-            at the cursor in the sample input.
+            Speak naturally and watch your words appear live. Review the result,
+            then add it to your chat draft.
           </p>
         </section>
 
@@ -64,7 +64,7 @@
           </div>
         </section>
 
-        <section class="workspace-grid" aria-label="Transcript and insertion">
+        <section class="workspace-grid" aria-label="Transcript and chat">
           <article class="panel" aria-labelledby="transcript-title">
             <div class="panel-heading">
               <div>
@@ -80,9 +80,28 @@
               placeholder="Your transcript will appear here. You can edit it before copying or inserting."
               spellcheck="true"
             ></textarea>
+            <label class="cleanup-toggle" for="auto-cleanup">
+              <input id="auto-cleanup" type="checkbox" checked />
+              <span>Automatically clean transcript</span>
+            </label>
+            <label class="cleanup-toggle" for="auto-copy">
+              <input id="auto-copy" type="checkbox" />
+              <span>Auto-copy to clipboard</span>
+            </label>
+            <div class="clipboard-status-row">
+              <span id="auto-copy-badge" class="auto-copy-badge" data-active="false">
+                Auto-copy off
+              </span>
+              <p id="auto-copy-status" class="auto-copy-status" role="status" aria-live="polite">
+                No transcript ready yet.
+              </p>
+            </div>
             <div class="panel-actions">
               <button id="copy-button" class="button button-secondary" type="button" disabled>
                 Copy transcript
+              </button>
+              <button id="copy-focus-button" class="button button-primary" type="button" disabled>
+                Copy &amp; focus chat
               </button>
               <button id="clear-button" class="button button-quiet" type="button">
                 Clear
@@ -94,24 +113,37 @@
             <div class="panel-heading">
               <div>
                 <p class="eyebrow">STEP 03</p>
-                <h2 id="target-title">Sample input</h2>
+                <h2 id="target-title">Chat / Dictation Target</h2>
               </div>
               <span class="panel-index">B</span>
             </div>
-            <label class="sr-only" for="target-input">Text insertion target</label>
+            <label class="sr-only" for="chat-draft">Chat message draft</label>
             <textarea
-              id="target-input"
+              id="chat-draft"
               rows="6"
-              placeholder="Click here to choose an insertion point, then use Insert text."
+              placeholder="Choose a cursor position or start dictating to fill this draft."
             ></textarea>
+            <label class="cleanup-toggle" for="auto-insert">
+              <input id="auto-insert" type="checkbox" checked />
+              <span>Insert dictated text into this draft as I speak</span>
+            </label>
+            <label class="cleanup-toggle" for="auto-send">
+              <input id="auto-send" type="checkbox" />
+              <span>Automatically send to chat when recording stops</span>
+            </label>
+            <div id="chat-history" class="chat-history" aria-live="polite" aria-label="Chat history">
+              <p class="chat-empty">Your sent messages will appear here.</p>
+            </div>
             <div class="panel-actions">
-              <span class="action-hint">Text is inserted at the cursor.</span>
               <div class="target-actions">
                 <button id="paste-button" class="button button-secondary" type="button">
-                  Paste clipboard
+                  Paste
                 </button>
                 <button id="insert-button" class="button button-primary" type="button" disabled>
                   Insert transcript
+                </button>
+                <button id="send-button" class="button button-secondary" type="button" disabled>
+                  Send to chat
                 </button>
               </div>
             </div>
@@ -123,11 +155,11 @@
 
       <footer class="footer">
         <span>MYVOICEAPP · STARTER</span>
-        <span>Microphone recording started</span
-        <span>session started</span>>
+        <span>Microphone recording started</span>
+        <span>session started</span>
         <span>Microphone recording stopped</span>
         <span>session stopped</span>
-        <span>Text inserted</span
+        <span>Text inserted</span>
         <span>Text copied</span>
         <span>Text cleared</span>
       </footer>

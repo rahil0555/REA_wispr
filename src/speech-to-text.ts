@@ -4,6 +4,7 @@ export interface SpeechToTextService {
 
 export type SpeechToTextErrorCode =
   | "empty-audio"
+  | "unsupported"
   | "configuration"
   | "network"
   | "http"
@@ -24,15 +25,68 @@ export class SpeechToTextError extends Error {
   }
 }
 
-const demoSpeechToText: SpeechToTextService = {
-  async transcribe(audio) {
-    assertAudioPresent(audio);
-    await new Promise((resolve) => window.setTimeout(resolve, 700));
-    const sizeInKilobytes = Math.max(1, Math.round(audio.size / 1024));
-
-    return `Demo only: captured ${sizeInKilobytes} KB of audio. Configure VITE_TRANSCRIPTION_ENDPOINT to connect a transcription service.`;
+const unsupportedSpeechToText: SpeechToTextService = {
+  async transcribe() {
+    throw new SpeechToTextError(
+      "unsupported",
+      "Live speech recognition is not supported in this browser. Configure VITE_TRANSCRIPTION_ENDPOINT to use recorded-audio transcription instead.",
+    );
   },
 };
+
+export interface BrowserSpeechRecognitionAlternativeLike {
+  transcript: string;
+}
+
+export interface BrowserSpeechRecognitionResultLike {
+  readonly isFinal: boolean;
+  readonly length: number;
+  [index: number]: BrowserSpeechRecognitionAlternativeLike;
+}
+
+export interface BrowserSpeechRecognitionEventLike {
+  readonly resultIndex: number;
+  readonly results: ArrayLike<BrowserSpeechRecognitionResultLike>;
+}
+
+export interface BrowserSpeechRecognitionErrorLike {
+  readonly error: string;
+}
+
+export interface BrowserSpeechRecognitionLike {
+  continuous: boolean;
+  interimResults: boolean;
+  lang: string;
+  onresult: ((event: BrowserSpeechRecognitionEventLike) => void) | null;
+  onerror: ((event: BrowserSpeechRecognitionErrorLike) => void) | null;
+  onend: (() => void) | null;
+  start(): void;
+  stop(): void;
+  abort(): void;
+}
+
+interface BrowserSpeechRecognitionConstructor {
+  new (): BrowserSpeechRecognitionLike;
+}
+
+export function createBrowserSpeechRecognition(): BrowserSpeechRecognitionLike | null {
+  const browserWindow = window as Window & {
+    SpeechRecognition?: BrowserSpeechRecognitionConstructor;
+    webkitSpeechRecognition?: BrowserSpeechRecognitionConstructor;
+  };
+  const Recognition =
+    browserWindow.SpeechRecognition ?? browserWindow.webkitSpeechRecognition;
+
+  if (!Recognition) {
+    return null;
+  }
+
+  const recognition = new Recognition();
+  recognition.continuous = true;
+  recognition.interimResults = true;
+  recognition.lang = navigator.language || "en-US";
+  return recognition;
+}
 
 function assertAudioPresent(audio: Blob): void {
   if (audio.size === 0) {
@@ -180,7 +234,7 @@ export function transcribeAudio(audio: Blob): Promise<string> {
 
   const endpoint = import.meta.env.VITE_TRANSCRIPTION_ENDPOINT?.trim();
   if (!endpoint) {
-    return demoSpeechToText.transcribe(audio);
+    return unsupportedSpeechToText.transcribe(audio);
   }
 
   return createEndpointSpeechToTextService(endpoint).transcribe(audio);
